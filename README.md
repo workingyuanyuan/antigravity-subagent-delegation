@@ -2,8 +2,6 @@
 
 本專案解決了 AI 開發過程中讓主代理（調度代理）能夠依據任務形態，將工作委派給 Antigravity 內建 Subagents 的問題。透過本專案的設定，主代理可經由 Antigravity 原生的 `invoke_subagent` 與 `define_subagent` 工具，將有界且可驗證的任務委派出去。主代理負責拆解任務、整合、審查與最終驗收；子代理只負責執行。
 
-本專案為 [claude-gemini-orchestrator](reference/) 的 Antigravity 移植版，去除了對特定模型版本與 CLI 腳本的依賴，全面改用 Antigravity 原生子代理抽象（flash / pro / inherit tiers）。
-
 ## 架構：精簡 GEMINI.md ＋ 一個 Skill
 
 完整的路由與委派策略封裝在 `subagent-delegation-agy` Skill 內，只有在真的要委派時才會載入，因此不會在專案初期的規劃與決策階段佔用主代理的上下文。
@@ -39,7 +37,6 @@ versions/agy-subagents-gemini3.6flash/
 將配置複製到 Antigravity 全域目錄，所有專案都能共用這套委派策略：
 
 1. 將 `versions/agy-subagents-gemini3.6flash/GEMINI.md` 的內容加入到 `~/.gemini/GEMINI.md` 中。
-   * **注意**：如果你的 `~/.gemini/GEMINI.md` 已經有 `# Subagent Delegation` 或類似的委派區塊，請**完全刪除舊區塊**，替換為本專案 `GEMINI.md` 的內容。新的寫法會透過載入 Skill 來取代舊有規則，兩者不能並存。
 2. 將 `versions/agy-subagents-gemini3.6flash/skills/subagent-delegation-agy/` 整個資料夾複製到 `~/.gemini/config/skills/` 之下。
 
 最終結構：
