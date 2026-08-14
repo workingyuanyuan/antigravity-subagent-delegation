@@ -10,25 +10,29 @@
 
 ## 版本
 
-`versions/agy-subagents-gemini3.6flash/` 是目前的版本目錄。
+`versions/agy-subagents-gemini3.7flash/` 是目前的版本目錄。
 
 ```text
-versions/agy-subagents-gemini3.6flash/
+versions/agy-subagents-gemini3.7flash/
 ├─ GEMINI.md
-└─ skills/
-   └─ subagent-delegation-agy/
-      └─ SKILL.md
+├─ docs/
+│  └─ routing-policy.md
+├─ skills/
+│  └─ subagent-delegation-agy/
+│     └─ SKILL.md
+└─ tests/
+   └─ test_scenarios.md
 ```
 
 ## 模型委派範圍 (Tiers)
 
 這套框架不指定特定的底層模型，而是根據任務形態將工作路由到 Antigravity 定義的抽象 tier：
 
-| Tier | `invoke_subagent` 對應 Model | 任務形態 |
-|---|---|---|
-| **flash** | `flash` | 輕量、單趟、可客觀驗證的工作（研究搜尋、簡單編輯、文件文案、資料轉換、快速搜尋） |
-| **pro** | `pro` | 深度推理、多步驟、規格密集型工作（實作與重構、棘手除錯、大範圍跨檔案分析、遷移） |
-| **inherit** | `inherit` | 僅用於與主代理上下文緊耦合的工作；不應用於一般的有界委派 |
+| Tier | `invoke_subagent` 對應 Model | 綁定維度 | 任務形態與路由 |
+|---|---|---|---|
+| **flash** | `flash` | Coding, Agentic | **預設工作代理。** 實作與重構、Bug 修復、遷移、重複性修改、前端/UI、工作區內多步驟編輯、build-test-fix 迭代、需先探索才能定案的任務、測試撰寫、程式庫研究讀取。 |
+| **pro** | `pro` | Reasoning, Math, Language, Instruction, Data | **專家工作代理與升級目標。** 非顯而易見的演算法與量化邏輯；密集規格與多重約束指令；文字即交付物的文案；大型結構化資料轉換/schema 理解。同時是 `flash` 能力不足時的升級目標。 |
+| **inherit** | `inherit` | — | 僅用於與主代理上下文緊耦合的工作；不應用於一般的有界委派。 |
 
 > **注意：** `flash_lite` 不適用於本框架處理的任務類型，請勿使用。
 
@@ -36,8 +40,9 @@ versions/agy-subagents-gemini3.6flash/
 
 將配置複製到 Antigravity 全域目錄，所有專案都能共用這套委派策略：
 
-1. 將 `versions/agy-subagents-gemini3.6flash/GEMINI.md` 的內容加入到 `~/.gemini/GEMINI.md` 中。
-2. 將 `versions/agy-subagents-gemini3.6flash/skills/subagent-delegation-agy/` 整個資料夾複製到 `~/.gemini/config/skills/` 之下。
+1. 將 `versions/agy-subagents-gemini3.7flash/GEMINI.md` 的內容加入到 `~/.gemini/GEMINI.md` 中。
+   * **注意**：如果你的 `~/.gemini/GEMINI.md` 已經有 `# Subagent Delegation` 或類似的委派區塊，請**完全刪除舊區塊**，替換為本專案 `GEMINI.md` 的內容。新的寫法會透過載入 Skill 來取代舊有規則，兩者不能並存。
+2. 將 `versions/agy-subagents-gemini3.7flash/skills/subagent-delegation-agy/` 整個資料夾複製到 `~/.gemini/config/skills/` 之下。
 
 最終結構：
 ```text
@@ -62,7 +67,9 @@ versions/agy-subagents-gemini3.6flash/
 
 ## 延伸閱讀
 
-- [`versions/agy-subagents-gemini3.6flash/skills/subagent-delegation-agy/SKILL.md`](versions/agy-subagents-gemini3.6flash/skills/subagent-delegation-agy/SKILL.md)：完整編排策略（權威來源，供 Agent 讀取）。
+- [`versions/agy-subagents-gemini3.7flash/skills/subagent-delegation-agy/SKILL.md`](versions/agy-subagents-gemini3.7flash/skills/subagent-delegation-agy/SKILL.md)：完整編排策略（權威來源，供 Agent 讀取）。
+- [`versions/agy-subagents-gemini3.7flash/docs/routing-policy.md`](versions/agy-subagents-gemini3.7flash/docs/routing-policy.md)：路由決策原理與維度分析（操作員手冊）。
+- [`versions/agy-subagents-gemini3.7flash/tests/test_scenarios.md`](versions/agy-subagents-gemini3.7flash/tests/test_scenarios.md)：標準化評估與情境驗證案例。
 - `reference/`：包含原始的 Claude Code + CLI 腳本參考架構。
 
 ## 授權
